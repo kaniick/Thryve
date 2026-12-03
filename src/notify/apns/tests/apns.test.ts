@@ -33,12 +33,12 @@ describe('ApnsClient', () => {
   it('posts to the right host, path and headers', async () => {
     const transport = okTransport()
     const client = new ApnsClient(transport, () => 1_800_000_000_000)
-    const r = await client.send(key, { token: 'abcd', environment: 'sandbox', topic: 'com.thryve.app', pushType: 'alert', payload: { aps: {} }, collapseId: 'thryve-7' })
+    const r = await client.send(key, { token: 'abcd', environment: 'sandbox', topic: 'com.thryvehydroponics.app', pushType: 'alert', payload: { aps: {} }, collapseId: 'thryve-7' })
     expect(r).toEqual({ ok: true, status: 200, reason: undefined, apnsId: 'id-1' })
     const req = transport.mock.calls[0][0]
     expect(req.origin).toBe('https://api.sandbox.push.apple.com')
     expect(req.path).toBe('/3/device/abcd')
-    expect(req.headers['apns-topic']).toBe('com.thryve.app')
+    expect(req.headers['apns-topic']).toBe('com.thryvehydroponics.app')
     expect(req.headers['apns-push-type']).toBe('alert')
     expect(req.headers['apns-priority']).toBe('10')
     expect(req.headers['apns-collapse-id']).toBe('thryve-7')
@@ -105,7 +105,7 @@ describe('payloads', () => {
     const end = liveActivityPayload('end', { ...state, running: false }, { nowS: 150, unitName: 'Kitchen' }).aps as Record<string, unknown>
     expect(end['dismissal-date']).toBe(210)
     expect(end['attributes-type']).toBeUndefined()
-    expect(liveActivityTopic('com.thryve.app')).toBe('com.thryve.app.push-type.liveactivity')
+    expect(liveActivityTopic('com.thryvehydroponics.app')).toBe('com.thryvehydroponics.app.push-type.liveactivity')
   })
 })
 
@@ -127,12 +127,12 @@ describe('http2Transport', () => {
     const { port } = server.address() as { port: number }
     const transport = http2Transport(2000)
     const origin = `http://127.0.0.1:${port}`
-    const ok = await transport({ origin, path: '/3/device/aa', headers: { 'apns-topic': 'com.thryve.app' }, body: '{"aps":{}}' })
+    const ok = await transport({ origin, path: '/3/device/aa', headers: { 'apns-topic': 'com.thryvehydroponics.app' }, body: '{"aps":{}}' })
     expect(ok).toEqual({ status: 200, body: '', headers: { 'apns-id': 'abc' } })
     const bad = await transport({ origin, path: '/3/device/bb', headers: { 'apns-topic': 'bad' }, body: '{}' })
     expect(bad.status).toBe(400)
     expect(JSON.parse(bad.body)).toEqual({ reason: 'BadDeviceToken' })
-    expect(seen[0]).toEqual({ path: '/3/device/aa', method: 'POST', topic: 'com.thryve.app', body: '{"aps":{}}' })
+    expect(seen[0]).toEqual({ path: '/3/device/aa', method: 'POST', topic: 'com.thryvehydroponics.app', body: '{"aps":{}}' })
     // Node 22's server.close waits for open sessions, so drop the client's pooled one first.
     transport.close()
     await new Promise(r => server.close(r))

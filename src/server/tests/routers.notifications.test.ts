@@ -95,7 +95,7 @@ describe('notifications router: the iPhone app', () => {
   it('registers phones, keeps the APNs key write-only, and serves the feed', async () => {
     const { c, store, restore } = unit()
     try {
-      expect(await c.notifications.devices.register({ deviceId: 'phone-0001', name: 'iPhone', platform: 'ios', environment: 'production', bundleId: 'com.thryve.app' }))
+      expect(await c.notifications.devices.register({ deviceId: 'phone-0001', name: 'iPhone', platform: 'ios', environment: 'production', bundleId: 'com.thryvehydroponics.app' }))
         .toEqual({ apnsConfigured: false })
       await expect(c.notifications.devices.register({ deviceId: 'phone-0001', name: 'iPhone', token: 'not-hex', environment: 'production' })).rejects.toThrow()
       await c.notifications.devices.register({ deviceId: 'phone-0001', name: 'iPhone', token: 'AB'.repeat(32), environment: 'production' })

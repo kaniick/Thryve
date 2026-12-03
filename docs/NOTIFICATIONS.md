@@ -82,7 +82,7 @@ There are two ways it reaches the phone:
      download it once.
   2. In the channel, enter the **Key ID** (from the key's page), your **Team
      ID** (Account › Membership details), and the app's bundle ID if you
-     changed it (default `com.thryve.app`). Open the .p8 in a text editor and
+     changed it (default `com.thryvehydroponics.app`). Open the .p8 in a text editor and
      paste all of it. It's write-only: the unit never shows it again.
   3. **Send test**, or in the app tap **Send a test notification**.
 
