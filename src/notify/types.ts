@@ -74,7 +74,7 @@ export interface IosConfig {
   keyId?: string
   /** The Apple Developer team ID. */
   teamId?: string
-  /** The app's bundle ID (apns-topic); default com.thryve.app. */
+  /** The app's bundle ID (apns-topic); default com.thryvehydroponics.app. */
   bundleId?: string
 }
 

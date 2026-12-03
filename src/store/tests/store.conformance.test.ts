@@ -386,9 +386,9 @@ for (const [name, make] of impls) {
     it('iPhone devices, Live Activity tokens and the feed', () => {
       store = make()
       const ios = store.notifications.ios
-      const d = ios.devices.upsert({ deviceId: 'phone-1', name: 'iPhone', token: null, environment: 'sandbox', bundleId: 'com.thryve.app' }, '2026-11-16T00:00:00Z')
+      const d = ios.devices.upsert({ deviceId: 'phone-1', name: 'iPhone', token: null, environment: 'sandbox', bundleId: 'com.thryvehydroponics.app' }, '2026-11-16T00:00:00Z')
       expect(d.createdAt).toBe('2026-11-16T00:00:00Z')
-      const again = ios.devices.upsert({ deviceId: 'phone-1', name: 'My iPhone', token: 'ab', environment: 'production', bundleId: 'com.thryve.app' }, '2026-11-16T01:00:00Z')
+      const again = ios.devices.upsert({ deviceId: 'phone-1', name: 'My iPhone', token: 'ab', environment: 'production', bundleId: 'com.thryvehydroponics.app' }, '2026-11-16T01:00:00Z')
       expect(again).toMatchObject({ name: 'My iPhone', token: 'ab', environment: 'production', createdAt: '2026-11-16T00:00:00Z', updatedAt: '2026-11-16T01:00:00Z' })
       ios.devices.setToken('phone-1', null, '2026-11-16T02:00:00Z')
       expect(ios.devices.get('phone-1')?.token).toBeNull()

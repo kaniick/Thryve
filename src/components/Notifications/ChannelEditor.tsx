@@ -194,7 +194,7 @@ function IosFields(p: {
       </p>
       <TextField label="APNs Key ID" value={p.keyId} onChange={p.setKeyId} placeholder="10 characters, e.g. ABC123DEFG" />
       <TextField label="Team ID" value={p.teamId} onChange={p.setTeamId} placeholder="10 characters, from Membership details" />
-      <TextField label="Bundle ID (optional)" value={p.bundleId} onChange={p.setBundleId} placeholder="com.thryve.app" />
+      <TextField label="Bundle ID (optional)" value={p.bundleId} onChange={p.setBundleId} placeholder="com.thryvehydroponics.app" />
       <label className="flex flex-col gap-1 text-[13px] text-fg-2">
         APNs key (.p8)
         <textarea

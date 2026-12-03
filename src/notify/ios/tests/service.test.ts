@@ -48,7 +48,7 @@ describe('IosService feed and push', () => {
     expect(transport).toHaveBeenCalledTimes(1)
     const call = nthCall(transport, 0)
     expect(call.path).toBe(`/3/device/${TOKEN_A}`)
-    expect(call.headers['apns-topic']).toBe('com.thryve.app')
+    expect(call.headers['apns-topic']).toBe('com.thryvehydroponics.app')
     expect(call.headers['apns-push-type']).toBe('alert')
     expect(call.headers['apns-collapse-id']).toBe('thryve-1')
     expect(JSON.parse(call.body)).toMatchObject({ aps: { category: 'THRYVE_ALERT' }, alertId: alert.id, feedId: 1 })
@@ -106,7 +106,7 @@ describe('IosService Live Activity', () => {
       expect(transport).toHaveBeenCalledTimes(1)
       const update = nthCall(transport, 0)
       expect(update.path).toBe(`/3/device/${'c'.repeat(64)}`)
-      expect(update.headers['apns-topic']).toBe('com.thryve.app.push-type.liveactivity')
+      expect(update.headers['apns-topic']).toBe('com.thryvehydroponics.app.push-type.liveactivity')
       expect(update.headers['apns-push-type']).toBe('liveactivity')
       const nowS = NOW.getTime() / 1000
       expect(JSON.parse(update.body).aps).toMatchObject({ 'event': 'update', 'content-state': { startedAt: nowS - 10, endsAt: nowS + 110, powerPct: 100, softStartS: 1.5, running: true, fault: null } })

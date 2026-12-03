@@ -2,7 +2,7 @@ import type { FeedItem } from './types'
 
 /** What the Thryve iPhone app expects in a push (kaniick/Thryve-ios, Notifications/ and LiveActivity/). */
 
-export const APP_BUNDLE_ID = 'com.thryve.app'
+export const APP_BUNDLE_ID = 'com.thryvehydroponics.app'
 /** The app's notification categories; THRYVE_ALERT carries an Acknowledge button. */
 export const ALERT_CATEGORY = 'THRYVE_ALERT'
 export const EVENT_CATEGORY = 'THRYVE_EVENT'
